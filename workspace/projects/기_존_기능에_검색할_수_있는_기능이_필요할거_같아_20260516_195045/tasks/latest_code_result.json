@@ -1,0 +1,28 @@
+{
+  "type": "phase_result",
+  "phase": "code",
+  "result": {
+    "success": true,
+    "bot": "CodeBot",
+    "message": "후보 코드 파일 생성 완료: 1개 / AI 호출 0회",
+    "cost_policy": {
+      "code_bot_ai_enabled": false,
+      "max_ai_files": 1,
+      "max_source_chars": 12000
+    },
+    "candidate_reports": [
+      {
+        "source_file": "C:\\Users\\uta24\\Desktop\\Bot_Manager\\workspace\\projects\\달력_만들어줘_20260516_194226\\main.py",
+        "snapshot_file": "C:\\Users\\uta24\\Desktop\\Bot_Manager\\workspace\\projects\\달력_만들어줘_20260516_194226\\main.py",
+        "candidate_file": "C:\\Users\\uta24\\Desktop\\Bot_Manager\\workspace\\projects\\달력_만들어줘_20260516_194226\\main.py",
+        "changed": true,
+        "ai_used": false
+      }
+    ],
+    "generated_files": [
+      "C:\\Users\\uta24\\Desktop\\Bot_Manager\\workspace\\projects\\달력_만들어줘_20260516_194226\\main.py",
+      "workspace\\projects\\기_존_기능에_검색할_수_있는_기능이_필요할거_같아_20260516_195045\\generated\\code_bot_patch_notes.md"
+    ]
+  },
+  "created_at": "2026-05-16 19:57:36"
+}

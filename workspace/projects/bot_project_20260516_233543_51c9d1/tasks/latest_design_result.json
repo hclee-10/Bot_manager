@@ -1,0 +1,347 @@
+{
+  "type": "phase_result",
+  "phase": "design",
+  "result": {
+    "success": true,
+    "bot": "StructureArchitectBot",
+    "message": "구조 설계 완료",
+    "design": {
+      "target_files": [
+        "main.py",
+        "todo_app/__init__.py",
+        "todo_app/ui.py",
+        "todo_app/storage.py"
+      ],
+      "new_files": [
+        "main.py",
+        "todo_app/__init__.py",
+        "todo_app/ui.py",
+        "todo_app/storage.py"
+      ],
+      "modify_files": [],
+      "design_notes": [
+        "윈도우에서 바로 실행 가능한 Python Tkinter 기반 데스크톱 할 일 관리 앱으로 설계한다.",
+        "외부 GUI 패키지 의존성을 피하고 표준 라이브러리 tkinter, json, pathlib만 사용해 실행 안정성을 높인다.",
+        "할 일 데이터는 JSON 파일로 저장하며 앱 실행 폴더 또는 사용자 홈 하위의 로컬 파일에 보관한다.",
+        "사용자는 입력창에 할 일을 작성하고 추가 버튼 또는 Enter 키로 할 일을 추가할 수 있다.",
+        "할 일 목록은 체크박스 형태로 표시해 완료 여부를 즉시 변경할 수 있게 한다.",
+        "선택한 할 일 또는 체크된 항목을 삭제할 수 있는 삭제 기능을 제공한다.",
+        "저장 버튼을 통해 현재 할 일 목록과 완료 상태를 파일에 저장한다.",
+        "앱 시작 시 기존 저장 파일이 있으면 자동으로 불러와 이전 목록을 복원한다.",
+        "창 제목, 버튼 텍스트, 안내 문구는 한국어로 구성한다."
+      ],
+      "feature_contract": {
+        "contract_version": "1.0",
+        "created_at": "2026-05-16 23:36:14",
+        "source_message": "윈도우에서 실행되는 할 일 관리 앱을 만들어줘.\n할 일 추가, 완료 체크, 삭제, 저장 기능이 있었으면 좋겠어.",
+        "required_features": {
+          "event_crud": {
+            "required": true,
+            "description": "일정 추가/수정/삭제 및 저장",
+            "evidence_tokens": [
+              "add_event",
+              "delete_event",
+              "save_events",
+              "Event"
+            ]
+          },
+          "storage": {
+            "required": true,
+            "description": "앱 종료 후 다시 실행해도 일정 데이터 유지",
+            "evidence_tokens": [
+              "load_events",
+              "save_events",
+              "json",
+              "events.json"
+            ]
+          },
+          "windows_desktop_todo_app": {
+            "required": true,
+            "description": "윈도우에서 실행되는 할 일 관리 데스크톱 앱이어야 한다. Tkinter 기반 창 애플리케이션으로 구현해 Windows 환경에서 python main.py로 실행 가능해야 한다.",
+            "evidence_tokens": [
+              "tkinter",
+              "Tk()",
+              "mainloop",
+              "할 일 관리"
+            ]
+          },
+          "task_add": {
+            "required": true,
+            "description": "사용자가 할 일을 입력하고 추가 버튼 또는 Enter 키로 목록에 새 할 일을 추가할 수 있어야 한다.",
+            "evidence_tokens": [
+              "Entry",
+              "추가",
+              "add_task",
+              "<Return>"
+            ]
+          },
+          "task_complete_check": {
+            "required": true,
+            "description": "각 할 일에 완료 체크 기능이 있어야 하며 체크 상태가 화면에 표시되고 저장 대상에 포함되어야 한다.",
+            "evidence_tokens": [
+              "Checkbutton",
+              "BooleanVar",
+              "completed",
+              "완료"
+            ]
+          },
+          "task_delete": {
+            "required": true,
+            "description": "사용자가 선택한 할 일 또는 지정된 할 일을 삭제할 수 있어야 한다.",
+            "evidence_tokens": [
+              "삭제",
+              "delete_task",
+              "remove",
+              "selected"
+            ]
+          },
+          "task_save": {
+            "required": true,
+            "description": "현재 할 일 목록과 완료 체크 상태를 저장할 수 있어야 한다. 저장된 데이터는 앱 재실행 시 복원 가능해야 한다.",
+            "evidence_tokens": [
+              "저장",
+              "save_tasks",
+              "json",
+              "load_tasks"
+            ]
+          }
+        },
+        "required_files": [
+          "main.py",
+          "todo_app/__init__.py",
+          "todo_app/ui.py",
+          "todo_app/storage.py",
+          "calendar_app/__init__.py",
+          "calendar_app/models.py",
+          "calendar_app/storage.py",
+          "calendar_app/ui.py"
+        ],
+        "verification_policy": {
+          "fail_run_if_required_feature_missing": true,
+          "manual_checks": [
+            "python main.py 실행 시 Tkinter 창이 열리는지 확인한다.",
+            "입력창에 할 일을 입력하고 추가 버튼을 누르면 목록에 표시되는지 확인한다.",
+            "각 할 일의 체크박스로 완료 상태를 변경할 수 있는지 확인한다.",
+            "할 일을 선택하거나 해당 행의 삭제 버튼을 눌러 삭제할 수 있는지 확인한다.",
+            "저장 버튼을 누른 뒤 앱을 재시작했을 때 할 일과 완료 상태가 복원되는지 확인한다."
+          ]
+        },
+        "notes": [
+          "이 계약은 Design, Code, Run, Review가 공유하는 기준이다.",
+          "Code Bot은 required_features를 구현해야 하고 Run Bot은 이를 검증해야 한다."
+        ]
+      },
+      "feature_diagram": {
+        "title": "할 일 관리 앱 구조",
+        "nodes": [
+          {
+            "id": "main",
+            "label": "main.py",
+            "type": "entrypoint",
+            "description": "앱 시작점. Tk 루트 생성 및 TodoApp 실행."
+          },
+          {
+            "id": "ui",
+            "label": "todo_app/ui.py",
+            "type": "gui",
+            "description": "입력창, 버튼, 할 일 목록, 체크박스, 삭제 UI를 관리."
+          },
+          {
+            "id": "storage",
+            "label": "todo_app/storage.py",
+            "type": "persistence",
+            "description": "JSON 파일 저장 및 불러오기 담당."
+          },
+          {
+            "id": "data",
+            "label": "tasks.json",
+            "type": "data",
+            "description": "할 일 텍스트와 완료 상태 저장 파일."
+          }
+        ],
+        "edges": [
+          {
+            "from": "main",
+            "to": "ui",
+            "label": "TodoApp 생성"
+          },
+          {
+            "from": "ui",
+            "to": "storage",
+            "label": "저장/불러오기 요청"
+          },
+          {
+            "from": "storage",
+            "to": "data",
+            "label": "JSON read/write"
+          }
+        ]
+      },
+      "gui_mockup": {
+        "window_title": "할 일 관리 앱",
+        "layout": [
+          {
+            "area": "top",
+            "widgets": [
+              {
+                "type": "Label",
+                "text": "할 일을 입력하세요"
+              },
+              {
+                "type": "Entry",
+                "name": "task_entry",
+                "placeholder": "예: 장보기"
+              },
+              {
+                "type": "Button",
+                "text": "추가",
+                "action": "add_task"
+              }
+            ]
+          },
+          {
+            "area": "center",
+            "widgets": [
+              {
+                "type": "ScrollableFrame",
+                "name": "task_list",
+                "children": [
+                  {
+                    "type": "Checkbutton",
+                    "text": "할 일 내용",
+                    "state": "completed"
+                  },
+                  {
+                    "type": "Button",
+                    "text": "삭제",
+                    "action": "delete_task"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "area": "bottom",
+            "widgets": [
+              {
+                "type": "Button",
+                "text": "저장",
+                "action": "save_tasks"
+              },
+              {
+                "type": "Label",
+                "name": "status_label",
+                "text": "저장 상태 표시"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "할 일 목록이 많아질 경우 스크롤 가능한 영역에 표시한다.",
+          "각 할 일 행은 체크박스와 삭제 버튼으로 구성한다.",
+          "저장 완료 또는 오류는 하단 상태 라벨 또는 메시지 박스로 안내한다."
+        ]
+      },
+      "class_or_function_plan": [
+        {
+          "file": "main.py",
+          "items": [
+            {
+              "name": "main",
+              "type": "function",
+              "description": "Tkinter 루트 윈도우를 생성하고 TodoApp을 초기화한 뒤 mainloop를 실행한다."
+            }
+          ]
+        },
+        {
+          "file": "todo_app/ui.py",
+          "items": [
+            {
+              "name": "TodoApp",
+              "type": "class",
+              "description": "할 일 관리 앱의 전체 GUI와 사용자 동작을 관리한다.",
+              "methods": [
+                {
+                  "name": "__init__",
+                  "description": "윈도우 제목, 크기, 데이터 로드, UI 위젯 구성을 수행한다."
+                },
+                {
+                  "name": "build_ui",
+                  "description": "입력 영역, 할 일 목록 영역, 저장 버튼 및 상태 표시 영역을 생성한다."
+                },
+                {
+                  "name": "add_task",
+                  "description": "입력창의 텍스트를 읽어 새 할 일을 목록에 추가하고 화면을 갱신한다."
+                },
+                {
+                  "name": "render_tasks",
+                  "description": "현재 tasks 데이터를 기반으로 체크박스와 삭제 버튼 목록을 다시 그린다."
+                },
+                {
+                  "name": "toggle_task",
+                  "description": "체크박스 변경 시 해당 할 일의 completed 값을 갱신한다."
+                },
+                {
+                  "name": "delete_task",
+                  "description": "지정된 인덱스의 할 일을 삭제하고 화면을 갱신한다."
+                },
+                {
+                  "name": "save_tasks",
+                  "description": "현재 할 일 목록을 storage.save_tasks로 저장하고 결과를 사용자에게 표시한다."
+                },
+                {
+                  "name": "load_initial_tasks",
+                  "description": "앱 시작 시 storage.load_tasks로 기존 저장 데이터를 불러온다."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "todo_app/storage.py",
+          "items": [
+            {
+              "name": "get_storage_path",
+              "type": "function",
+              "description": "할 일 데이터 JSON 파일 경로를 반환한다."
+            },
+            {
+              "name": "load_tasks",
+              "type": "function",
+              "description": "저장 파일이 있으면 JSON을 읽어 [{'text': str, 'completed': bool}] 형태로 반환하고 없으면 빈 목록을 반환한다."
+            },
+            {
+              "name": "save_tasks",
+              "type": "function",
+              "description": "현재 할 일 목록을 JSON 파일로 저장한다."
+            },
+            {
+              "name": "normalize_tasks",
+              "type": "function",
+              "description": "저장 파일의 데이터가 예상 구조인지 검증하고 안전한 형태로 정리한다."
+            }
+          ]
+        },
+        {
+          "file": "todo_app/__init__.py",
+          "items": [
+            {
+              "name": "package_marker",
+              "type": "module",
+              "description": "todo_app 패키지 인식을 위한 초기화 파일이다."
+            }
+          ]
+        }
+      ]
+    },
+    "_usage": {
+      "input_tokens": 1150,
+      "output_tokens": 2342,
+      "total_tokens": 3492,
+      "cached_input_tokens": 0
+    },
+    "_provider": "openai",
+    "_model": "gpt-5.5"
+  },
+  "created_at": "2026-05-16 23:36:14"
+}

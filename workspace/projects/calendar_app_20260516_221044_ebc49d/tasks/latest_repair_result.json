@@ -1,0 +1,39 @@
+{
+  "type": "phase_result",
+  "phase": "repair",
+  "result": {
+    "success": true,
+    "bot": "RepairBot",
+    "message": "수정 계획 생성 완료",
+    "repair_plan": {
+      "target_files": [
+        "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\main.py",
+        "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\ui.py"
+      ],
+      "repair_steps": [
+        "현재 candidate 구현의 UI 구조를 검토해 달력 셀 안에 일정 요약이 노출될 수 있도록 월간 그리드 렌더링 로직을 확장한다.",
+        "날짜 셀마다 해당 일자에 연결된 일정이 있으면 제목 일부 또는 개수 형태의 요약을 작은 텍스트로 표시하도록 디자인을 보강한다.",
+        "일정 추가 영역을 메인 화면의 인라인 입력이 아니라 별도 팝업(Toplevel 또는 Dialog)으로 열리도록 이벤트 흐름을 변경한다.",
+        "팝업에는 날짜 선택, 제목 입력, 메모 입력 등 최소한의 일정 추가 폼을 배치하고 저장/취소 버튼을 제공한다.",
+        "메인 화면에는 '일정 추가' 버튼만 두고, 클릭 시 새 팝업을 띄워 입력을 완료한 뒤 저장되도록 연결한다.",
+        "달력 디자인 전반을 좀 더 보기 좋게 정리하기 위해 헤더, 요일 행, 날짜 셀 간 간격/색상/강조 스타일을 개선한다.",
+        "변경 후 py_compile 및 실행 시 달력 화면이 유지되고, 일정 요약과 팝업 추가 동작이 정상 동작하는지 확인한다."
+      ],
+      "expected_result": "달력의 각 날짜 칸에서 일정 요약이 바로 보이고, 일정 추가는 메인 화면이 아닌 별도 팝업으로 처리되는 개선된 UI가 구현된다.",
+      "needs_code_bot": true,
+      "apply_policy": "candidate_only"
+    },
+    "_usage": {
+      "input_tokens": 8233,
+      "output_tokens": 446,
+      "total_tokens": 8679,
+      "cached_input_tokens": 0
+    },
+    "_provider": "openai",
+    "_model": "gpt-5.4-mini",
+    "generated_files": [
+      "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\repair_plan.txt"
+    ]
+  },
+  "created_at": "2026-05-16 22:17:00"
+}

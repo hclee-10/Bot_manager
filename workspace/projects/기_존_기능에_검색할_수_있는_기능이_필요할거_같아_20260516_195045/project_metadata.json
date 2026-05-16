@@ -1,0 +1,15 @@
+{
+  "project_slug": "기_존_기능에_검색할_수_있는_기능이_필요할거_같아_20260516_195045",
+  "title": "기 존 기능에 검색할 수 있는 기능이 필요할거 같아",
+  "user_message": "기 존 기능에 검색할 수 있는 기능이 필요할거 같아",
+  "created_at": "2026-05-16 19:50:45",
+  "paths": {
+    "project_dir": "workspace\\projects\\기_존_기능에_검색할_수_있는_기능이_필요할거_같아_20260516_195045",
+    "tasks_dir": "workspace\\projects\\기_존_기능에_검색할_수_있는_기능이_필요할거_같아_20260516_195045\\tasks",
+    "logs_dir": "workspace\\projects\\기_존_기능에_검색할_수_있는_기능이_필요할거_같아_20260516_195045\\logs",
+    "generated_dir": "workspace\\projects\\기_존_기능에_검색할_수_있는_기능이_필요할거_같아_20260516_195045\\generated",
+    "candidate_dir": "workspace\\projects\\기_존_기능에_검색할_수_있는_기능이_필요할거_같아_20260516_195045\\generated\\candidate",
+    "snapshot_dir": "workspace\\projects\\기_존_기능에_검색할_수_있는_기능이_필요할거_같아_20260516_195045\\generated\\original_snapshot",
+    "outputs_dir": "workspace\\projects\\기_존_기능에_검색할_수_있는_기능이_필요할거_같아_20260516_195045\\generated\\outputs"
+  }
+}

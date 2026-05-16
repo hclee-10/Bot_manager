@@ -1,0 +1,104 @@
+{
+  "type": "phase_result",
+  "phase": "code",
+  "result": {
+    "success": true,
+    "bot": "CodeBot",
+    "message": "후보 코드 파일 생성 완료: 5개 / mode=auto / ai_enabled=False",
+    "candidate_reports": [
+      {
+        "source_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\main.py",
+        "relative_file": "main.py",
+        "snapshot_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\original_snapshot\\main.py",
+        "candidate_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\main.py",
+        "changed": true,
+        "generation_mode": "template",
+        "feature_profile": {
+          "calendar": true,
+          "event_crud": true,
+          "search": true,
+          "storage": true
+        }
+      },
+      {
+        "source_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\calendar_app\\__init__.py",
+        "relative_file": "calendar_app\\__init__.py",
+        "snapshot_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\original_snapshot\\calendar_app\\__init__.py",
+        "candidate_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\__init__.py",
+        "changed": true,
+        "generation_mode": "template",
+        "feature_profile": {
+          "calendar": true,
+          "event_crud": true,
+          "search": true,
+          "storage": true
+        }
+      },
+      {
+        "source_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\calendar_app\\models.py",
+        "relative_file": "calendar_app\\models.py",
+        "snapshot_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\original_snapshot\\calendar_app\\models.py",
+        "candidate_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\models.py",
+        "changed": true,
+        "generation_mode": "template",
+        "feature_profile": {
+          "calendar": true,
+          "event_crud": true,
+          "search": true,
+          "storage": true
+        }
+      },
+      {
+        "source_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\calendar_app\\storage.py",
+        "relative_file": "calendar_app\\storage.py",
+        "snapshot_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\original_snapshot\\calendar_app\\storage.py",
+        "candidate_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\storage.py",
+        "changed": true,
+        "generation_mode": "template",
+        "feature_profile": {
+          "calendar": true,
+          "event_crud": true,
+          "search": true,
+          "storage": true
+        }
+      },
+      {
+        "source_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\calendar_app\\ui.py",
+        "relative_file": "calendar_app\\ui.py",
+        "snapshot_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\original_snapshot\\calendar_app\\ui.py",
+        "candidate_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\ui.py",
+        "changed": true,
+        "generation_mode": "template",
+        "feature_profile": {
+          "calendar": true,
+          "event_crud": true,
+          "search": true,
+          "storage": true
+        }
+      }
+    ],
+    "generated_files": [
+      "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\main.py",
+      "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\__init__.py",
+      "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\models.py",
+      "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\storage.py",
+      "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\ui.py",
+      "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\code_bot_patch_notes.md"
+    ],
+    "entry_file": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\main.py",
+    "feature_profile": {
+      "calendar": true,
+      "event_crud": true,
+      "search": true,
+      "storage": true
+    },
+    "code_policy": {
+      "mode": "auto",
+      "ai_enabled": false,
+      "max_ai_files": 1,
+      "automation_ready": true,
+      "candidate_root": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate"
+    }
+  },
+  "created_at": "2026-05-16 22:15:17"
+}

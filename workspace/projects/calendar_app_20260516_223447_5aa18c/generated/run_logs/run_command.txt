@@ -1,0 +1,1 @@
+C:\Users\uta24\AppData\Local\Python\pythoncore-3.14-64\python.exe C:\Users\uta24\Desktop\Bot_Manager\workspace\projects\calendar_app_20260516_223447_5aa18c\generated\candidate\main.py

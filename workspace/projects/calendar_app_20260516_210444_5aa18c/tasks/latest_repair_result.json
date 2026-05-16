@@ -1,0 +1,39 @@
+{
+  "type": "phase_result",
+  "phase": "repair",
+  "result": {
+    "success": true,
+    "bot": "RepairBot",
+    "message": "수정 계획 생성 완료",
+    "repair_plan": {
+      "target_files": [
+        "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\candidate\\calendar_app\\main.py",
+        "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\candidate\\calendar_app\\ui.py",
+        "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\candidate\\calendar_app\\storage.py",
+        "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\candidate\\calendar_app\\models.py"
+      ],
+      "repair_steps": [
+        "RunBot의 실행 경로 처리 로직을 점검하여 candidate entry 경로가 workspace 기준 절대/상대 경로로 중복 결합되지 않도록 수정한다.",
+        "candidate 실행 시에는 이미 완전한 경로로 전달된 entry를 다시 candidate 디렉터리와 join하지 않도록 Path 정규화 및 중복 경로 방지 로직을 추가한다.",
+        "cwd를 candidate/calendar_app 디렉터리로 둘 경우 entry는 main.py처럼 단순 파일명만 사용하도록 실행 정책을 분리한다.",
+        "candidate 파일 자체는 py_compile 성공 상태이므로 문법 수정은 우선 제외하고, 런타임 진입점과 실행 방식만 재검증 가능하도록 조정한다.",
+        "Design 범위가 확대된 부분은 후속 과제로 분리하고, 현재 후보 앱은 월간 달력 표시/월 이동/오늘 강조 중심으로 유지되도록 검토한다."
+      ],
+      "expected_result": "candidate/main.py를 정상적으로 실행할 수 있으며, 경로 중복 오류 없이 달력 앱이 기동되어 이후 GUI 동작 검증이 가능해진다.",
+      "needs_code_bot": true,
+      "apply_policy": "candidate_only"
+    },
+    "_usage": {
+      "input_tokens": 6688,
+      "output_tokens": 439,
+      "total_tokens": 7127,
+      "cached_input_tokens": 0
+    },
+    "_provider": "openai",
+    "_model": "gpt-5.4-mini",
+    "generated_files": [
+      "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\repair_plan.txt"
+    ]
+  },
+  "created_at": "2026-05-16 21:06:48"
+}

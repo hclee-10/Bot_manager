@@ -1,0 +1,15 @@
+{
+  "project_slug": "bot_project_20260516_234528_f9fb53",
+  "title": "바탕화면 정리 프로그램을 만들어보자",
+  "user_message": "바탕화면 정리 프로그램을 만들어보자",
+  "created_at": "2026-05-16 23:45:28",
+  "paths": {
+    "project_dir": "workspace\\projects\\bot_project_20260516_234528_f9fb53",
+    "tasks_dir": "workspace\\projects\\bot_project_20260516_234528_f9fb53\\tasks",
+    "logs_dir": "workspace\\projects\\bot_project_20260516_234528_f9fb53\\logs",
+    "generated_dir": "workspace\\projects\\bot_project_20260516_234528_f9fb53\\generated",
+    "candidate_dir": "workspace\\projects\\bot_project_20260516_234528_f9fb53\\generated\\candidate",
+    "snapshot_dir": "workspace\\projects\\bot_project_20260516_234528_f9fb53\\generated\\original_snapshot",
+    "outputs_dir": "workspace\\projects\\bot_project_20260516_234528_f9fb53\\generated\\outputs"
+  }
+}

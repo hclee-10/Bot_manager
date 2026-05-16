@@ -1,0 +1,15 @@
+{
+  "project_slug": "calendar_app_20260516_221044_ebc49d",
+  "title": "달력을 만들어줘",
+  "user_message": "달력을 만들어줘",
+  "created_at": "2026-05-16 22:10:44",
+  "paths": {
+    "project_dir": "workspace\\projects\\calendar_app_20260516_221044_ebc49d",
+    "tasks_dir": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\tasks",
+    "logs_dir": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\logs",
+    "generated_dir": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated",
+    "candidate_dir": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate",
+    "snapshot_dir": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\original_snapshot",
+    "outputs_dir": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\outputs"
+  }
+}

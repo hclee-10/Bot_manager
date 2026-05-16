@@ -1,0 +1,98 @@
+{
+  "type": "current_state",
+  "state": {
+    "current_phase": "review",
+    "current_phase_label": "Review Phase",
+    "user_message": "코드에 기능이 추가가 안된건지 런 봇이 이전 버전을 여는건지 체크해바",
+    "context": {
+      "uploaded_files": [],
+      "loaded_project_path": null,
+      "active_project_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c",
+      "conversation_history": [
+        {
+          "speaker": "user",
+          "message": "달력 만들어줘",
+          "uploaded_files": [],
+          "loaded_project_path": null,
+          "active_project_dir": null,
+          "conversation_history": [],
+          "reuse_current_project": false,
+          "force_phase": null
+        },
+        {
+          "speaker": "user",
+          "message": "지금 만든 달력에 일정을 추가할 수 있는 기능과 일정을 검색할 수 있는 기능이 필요해",
+          "uploaded_files": [],
+          "loaded_project_path": null,
+          "active_project_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c",
+          "conversation_history": [
+            {
+              "speaker": "user",
+              "message": "달력 만들어줘",
+              "uploaded_files": [],
+              "loaded_project_path": null,
+              "active_project_dir": null,
+              "conversation_history": [],
+              "reuse_current_project": false,
+              "force_phase": null
+            }
+          ],
+          "reuse_current_project": false,
+          "force_phase": null
+        }
+      ],
+      "reuse_current_project": false,
+      "force_phase": null,
+      "project_metadata": {
+        "project_slug": "calendar_app_20260516_212921_5aa18c",
+        "title": "달력 만들어줘",
+        "user_message": "달력 만들어줘",
+        "created_at": "2026-05-16 21:29:21",
+        "paths": {
+          "project_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c",
+          "tasks_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\tasks",
+          "logs_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\logs",
+          "generated_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated",
+          "candidate_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\candidate",
+          "snapshot_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\original_snapshot",
+          "outputs_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\outputs"
+        }
+      },
+      "workspace_paths": {
+        "project_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c",
+        "tasks_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\tasks",
+        "logs_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\logs",
+        "generated_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated",
+        "candidate_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\candidate",
+        "snapshot_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\original_snapshot",
+        "outputs_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\outputs"
+      },
+      "route": {
+        "start_phase": "design",
+        "reason": "기존 프로젝트 기능 변경이므로 설계 단계로 이동",
+        "project_mode": "existing"
+      }
+    },
+    "project_metadata": {
+      "project_slug": "calendar_app_20260516_212921_5aa18c",
+      "title": "달력 만들어줘",
+      "user_message": "달력 만들어줘",
+      "created_at": "2026-05-16 21:29:21",
+      "paths": {
+        "project_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c",
+        "tasks_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\tasks",
+        "logs_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\logs",
+        "generated_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated",
+        "candidate_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\candidate",
+        "snapshot_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\original_snapshot",
+        "outputs_dir": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\outputs"
+      }
+    },
+    "phase_results_keys": [
+      "design",
+      "code",
+      "run"
+    ]
+  },
+  "updated_at": "2026-05-16 21:33:32"
+}

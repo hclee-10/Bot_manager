@@ -1,0 +1,442 @@
+{
+  "type": "phase_result",
+  "phase": "design",
+  "result": {
+    "success": true,
+    "bot": "StructureArchitectBot",
+    "message": "구조 설계 완료",
+    "design": {
+      "target_files": [
+        "generated/candidate/main.py",
+        "generated/candidate/calendar_app/__init__.py",
+        "generated/candidate/calendar_app/models.py",
+        "generated/candidate/calendar_app/storage.py",
+        "generated/candidate/calendar_app/recurrence.py",
+        "generated/candidate/calendar_app/settings.py",
+        "generated/candidate/calendar_app/notifications.py",
+        "generated/candidate/calendar_app/ui.py",
+        "generated/candidate/calendar_app/utils.py",
+        "generated/candidate/README.md"
+      ],
+      "new_files": [
+        "generated/candidate/main.py",
+        "generated/candidate/calendar_app/__init__.py",
+        "generated/candidate/calendar_app/models.py",
+        "generated/candidate/calendar_app/storage.py",
+        "generated/candidate/calendar_app/recurrence.py",
+        "generated/candidate/calendar_app/settings.py",
+        "generated/candidate/calendar_app/notifications.py",
+        "generated/candidate/calendar_app/ui.py",
+        "generated/candidate/calendar_app/utils.py",
+        "generated/candidate/README.md"
+      ],
+      "modify_files": [],
+      "design_notes": [
+        "기술 스택은 Python 표준 라이브러리 기반 tkinter 데스크톱 앱으로 설계한다. 외부 패키지 없이 실행 안정성을 우선한다.",
+        "데이터 저장은 SQLite를 사용한다. Python 표준 라이브러리 sqlite3를 사용하므로 별도 설치가 필요 없다.",
+        "앱 데이터베이스 파일은 사용자 홈 디렉터리의 .desktop_calendar_app/calendar.db에 저장한다.",
+        "설정 파일은 사용자 홈 디렉터리의 .desktop_calendar_app/settings.json에 저장한다.",
+        "핵심 화면은 월간 달력 중심으로 구성하고, 우측 또는 하단에 선택 날짜의 일정 목록과 상세 조작 버튼을 둔다.",
+        "반복 일정은 none, daily, weekly, monthly, yearly를 지원한다. 반복 예외 날짜, 복잡한 BYDAY 규칙, 외부 캘린더 연동은 이번 구현 범위에서 제외한다.",
+        "알림은 운영체제 네이티브 알림 대신 앱 내부 팝업/상태 알림으로 구현한다. tkinter after 루프가 30초 또는 60초 간격으로 알림 대상 일정을 확인한다.",
+        "검색은 제목, 메모, 카테고리 기준 부분 일치로 구현한다.",
+        "카테고리/색상은 일정별 color 필드에 저장하고 달력 셀 및 일정 목록에서 시각적으로 표시한다.",
+        "테마는 라이트/다크를 지원하되 ttk 스타일과 기본 tkinter 색상을 함께 적용한다.",
+        "주 시작 요일은 일요일 또는 월요일을 설정에서 선택할 수 있게 한다.",
+        "Code Bot은 우선 실행 가능한 단일 창 앱을 완성하고, 고급 UX보다 기능 동작 안정성을 우선한다."
+      ],
+      "feature_diagram": {
+        "title": "데스크톱 달력 앱 기능 구성도",
+        "nodes": [
+          {
+            "id": "app",
+            "label": "데스크톱 달력 앱",
+            "type": "root"
+          },
+          {
+            "id": "monthly_calendar",
+            "label": "월간 달력 보기",
+            "type": "feature"
+          },
+          {
+            "id": "navigation",
+            "label": "이전/다음/오늘 이동",
+            "type": "feature"
+          },
+          {
+            "id": "date_selection",
+            "label": "날짜 선택",
+            "type": "feature"
+          },
+          {
+            "id": "event_crud",
+            "label": "일정 추가/수정/삭제/상세",
+            "type": "feature"
+          },
+          {
+            "id": "recurrence",
+            "label": "반복 일정",
+            "type": "feature"
+          },
+          {
+            "id": "search",
+            "label": "일정 검색",
+            "type": "feature"
+          },
+          {
+            "id": "category_color",
+            "label": "카테고리/색상",
+            "type": "feature"
+          },
+          {
+            "id": "notifications",
+            "label": "앱 내 알림",
+            "type": "feature"
+          },
+          {
+            "id": "settings",
+            "label": "설정/테마/주 시작 요일",
+            "type": "feature"
+          },
+          {
+            "id": "storage",
+            "label": "SQLite 로컬 저장",
+            "type": "data"
+          }
+        ],
+        "edges": [
+          {
+            "from": "app",
+            "to": "monthly_calendar",
+            "label": "포함"
+          },
+          {
+            "from": "app",
+            "to": "navigation",
+            "label": "포함"
+          },
+          {
+            "from": "app",
+            "to": "date_selection",
+            "label": "포함"
+          },
+          {
+            "from": "app",
+            "to": "event_crud",
+            "label": "포함"
+          },
+          {
+            "from": "event_crud",
+            "to": "recurrence",
+            "label": "반복 규칙 설정"
+          },
+          {
+            "from": "event_crud",
+            "to": "category_color",
+            "label": "분류 지정"
+          },
+          {
+            "from": "app",
+            "to": "search",
+            "label": "포함"
+          },
+          {
+            "from": "app",
+            "to": "notifications",
+            "label": "포함"
+          },
+          {
+            "from": "app",
+            "to": "settings",
+            "label": "포함"
+          },
+          {
+            "from": "event_crud",
+            "to": "storage",
+            "label": "저장/조회"
+          },
+          {
+            "from": "settings",
+            "to": "storage",
+            "label": "설정 반영"
+          },
+          {
+            "from": "monthly_calendar",
+            "to": "storage",
+            "label": "일정 요약 조회"
+          }
+        ]
+      },
+      "gui_mockup": {
+        "window_title": "데스크톱 달력",
+        "layout": [
+          {
+            "area": "상단",
+            "widgets": [
+              "앱 제목 라벨",
+              "이전 달 버튼",
+              "현재 연월 표시 라벨",
+              "다음 달 버튼",
+              "오늘 버튼",
+              "검색 입력창",
+              "검색 버튼",
+              "설정 버튼",
+              "테마 전환 버튼"
+            ]
+          },
+          {
+            "area": "중앙 왼쪽",
+            "widgets": [
+              "7열 요일 헤더",
+              "6주 월간 달력 그리드",
+              "각 날짜 셀",
+              "오늘 날짜 강조",
+              "선택 날짜 강조",
+              "다른 달 날짜 흐리게 표시",
+              "일정 개수 배지",
+              "대표 일정 1~3개 미리보기"
+            ]
+          },
+          {
+            "area": "중앙 오른쪽",
+            "widgets": [
+              "선택 날짜 표시",
+              "선택 날짜 일정 목록",
+              "일정 제목/시간/카테고리/색상 표시",
+              "추가 버튼",
+              "수정 버튼",
+              "삭제 버튼",
+              "상세 보기 버튼"
+            ]
+          },
+          {
+            "area": "하단",
+            "widgets": [
+              "상태 메시지 영역",
+              "다가오는 알림 표시 영역",
+              "데이터 저장 위치 안내"
+            ]
+          },
+          {
+            "area": "팝업",
+            "widgets": [
+              "일정 추가/수정 다이얼로그",
+              "제목 입력",
+              "날짜 입력",
+              "시작 시간 입력",
+              "종료 시간 입력",
+              "종일 체크박스",
+              "메모 입력",
+              "카테고리 입력",
+              "색상 선택 콤보박스",
+              "반복 규칙 콤보박스",
+              "알림 사용 체크박스",
+              "알림 시간 입력",
+              "저장/취소 버튼"
+            ]
+          }
+        ],
+        "notes": [
+          "단일 창에서 대부분의 기능을 사용할 수 있게 구성한다.",
+          "일정 추가/수정은 별도 Toplevel 다이얼로그로 구현한다.",
+          "설정은 별도 Toplevel 다이얼로그로 구현한다.",
+          "검색 결과는 우측 일정 목록 영역을 검색 결과 모드로 전환하거나 별도 팝업으로 표시한다.",
+          "알림은 앱 내부 messagebox 또는 커스텀 Toplevel 팝업으로 표시한다."
+        ]
+      },
+      "class_or_function_plan": [
+        {
+          "file": "generated/candidate/main.py",
+          "target": "main()",
+          "change": "tkinter 루트 윈도우를 생성하고 CalendarApp을 실행한다. 예외 발생 시 messagebox로 오류를 표시한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/__init__.py",
+          "target": "__version__",
+          "change": "패키지 버전 문자열과 기본 패키지 메타데이터를 정의한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/models.py",
+          "target": "Event dataclass",
+          "change": "일정 엔티티를 정의한다. 필드: id, title, date, start_time, end_time, all_day, notes, category, color, recurrence, reminder_minutes, reminder_enabled, created_at, updated_at."
+        },
+        {
+          "file": "generated/candidate/calendar_app/models.py",
+          "target": "AppSettings dataclass",
+          "change": "앱 설정 모델을 정의한다. 필드: week_start, theme, default_reminder_minutes, notifications_enabled."
+        },
+        {
+          "file": "generated/candidate/calendar_app/models.py",
+          "target": "parse_event_row(row)",
+          "change": "SQLite row 또는 tuple을 Event 객체로 변환하는 유틸리티 함수를 구현한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/storage.py",
+          "target": "CalendarStorage class",
+          "change": "SQLite 연결, 테이블 생성, 일정 CRUD, 기간별 조회, 검색, 알림 대상 조회를 담당한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/storage.py",
+          "target": "CalendarStorage.initialize()",
+          "change": "events 테이블을 생성한다. 필요한 인덱스(date, title, category)를 생성한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/storage.py",
+          "target": "CalendarStorage.add_event(event)",
+          "change": "새 일정을 저장하고 생성된 id를 반환한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/storage.py",
+          "target": "CalendarStorage.update_event(event)",
+          "change": "기존 일정을 수정한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/storage.py",
+          "target": "CalendarStorage.delete_event(event_id)",
+          "change": "일정을 삭제한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/storage.py",
+          "target": "CalendarStorage.list_base_events()",
+          "change": "반복 확장 전 원본 일정 목록을 반환한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/storage.py",
+          "target": "CalendarStorage.search_events(query)",
+          "change": "제목, 메모, 카테고리에 대해 LIKE 검색을 수행한다. 반복 일정은 원본 기준으로 검색한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/recurrence.py",
+          "target": "expand_events(events, start_date, end_date)",
+          "change": "원본 일정 목록을 지정 기간 내 발생 일정 목록으로 확장한다. none, daily, weekly, monthly, yearly를 지원한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/recurrence.py",
+          "target": "event_occurs_on(event, target_date)",
+          "change": "특정 일정이 특정 날짜에 표시되어야 하는지 판단한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/recurrence.py",
+          "target": "safe_replace_year_month_day()",
+          "change": "매월/매년 반복에서 말일 문제를 보정한다. 예: 1월 31일 반복은 2월 마지막 날에 표시."
+        },
+        {
+          "file": "generated/candidate/calendar_app/settings.py",
+          "target": "SettingsManager class",
+          "change": "settings.json 로드/저장, 기본 설정 생성, 설정 유효성 검사를 담당한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/notifications.py",
+          "target": "NotificationManager class",
+          "change": "앱 실행 중 알림 체크 루프를 관리한다. 이미 표시한 알림 id/date/time 조합을 메모리에 저장해 중복 팝업을 방지한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/notifications.py",
+          "target": "NotificationManager.check_due_notifications()",
+          "change": "현재 시각 기준 reminder_minutes 조건을 만족하는 일정을 찾아 UI 콜백으로 전달한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/utils.py",
+          "target": "get_app_data_dir()",
+          "change": "사용자 홈 하위 .desktop_calendar_app 디렉터리를 생성하고 경로를 반환한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/utils.py",
+          "target": "parse_date(), format_date(), parse_time(), format_time()",
+          "change": "YYYY-MM-DD, HH:MM 문자열 변환과 유효성 검사를 제공한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/utils.py",
+          "target": "month_grid_dates(year, month, week_start)",
+          "change": "월간 달력 표시용 6주 x 7일 날짜 배열을 반환한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "CalendarApp class",
+          "change": "메인 tkinter UI를 구성하고 모든 사용자 이벤트를 연결한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "CalendarApp.build_layout()",
+          "change": "상단 툴바, 월간 달력 그리드, 우측 일정 패널, 하단 상태 영역을 생성한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "CalendarApp.refresh_calendar()",
+          "change": "현재 표시 월의 날짜 셀과 일정 요약을 다시 그린다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "CalendarApp.select_date(date)",
+          "change": "선택 날짜 상태를 갱신하고 우측 일정 목록을 새로고침한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "CalendarApp.open_event_dialog(event=None)",
+          "change": "일정 추가 또는 수정 다이얼로그를 연다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "EventDialog class",
+          "change": "일정 입력 폼을 제공한다. 저장 시 입력값을 검증하고 Event 객체를 반환한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "SettingsDialog class",
+          "change": "주 시작 요일, 테마, 기본 알림 시간, 알림 사용 여부를 수정하는 설정 팝업을 제공한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "CalendarApp.search_events()",
+          "change": "검색어를 읽고 검색 결과를 우측 목록에 표시한다. 검색 초기화 기능도 제공한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "CalendarApp.apply_theme()",
+          "change": "라이트/다크 테마에 따라 배경, 글자색, 버튼 스타일, 달력 셀 색상을 적용한다."
+        },
+        {
+          "file": "generated/candidate/calendar_app/ui.py",
+          "target": "CalendarApp.show_notification(event)",
+          "change": "알림 대상 일정을 앱 내부 팝업과 상태 영역에 표시한다."
+        },
+        {
+          "file": "generated/candidate/README.md",
+          "target": "README",
+          "change": "앱 설명, 실행 방법, 주요 기능, 데이터 저장 위치, 제한 사항을 작성한다."
+        }
+      ],
+      "implementation_boundary": [
+        "반드시 generated/candidate 경로 아래에 새 프로젝트 파일을 생성한다.",
+        "외부 라이브러리 설치가 필요 없는 Python 표준 라이브러리만 사용한다.",
+        "패키징된 설치 파일 생성은 제외한다. 실행 가능한 소스 코드와 실행 안내만 제공한다.",
+        "운영체제 네이티브 알림 연동은 제외하고 앱 내부 알림으로 구현한다.",
+        "Google Calendar, Outlook, iCal 같은 외부 캘린더 연동은 제외한다.",
+        "반복 일정 예외 처리, 반복 종료일, 복잡한 RRULE, 시간대 변환은 제외한다.",
+        "첨부파일, 참석자 초대, 계정 동기화 기능은 제외한다.",
+        "자동화 테스트 작성 및 Test Executor 단계는 제외한다.",
+        "단, py_compile로 문법 검사가 가능하도록 모든 파일은 import 오류 없이 작성한다.",
+        "UI는 tkinter 기반 단일 창 앱으로 구현하며, 기능 동작을 우선한다."
+      ],
+      "run_check": {
+        "command": "python main.py",
+        "safe_check": "python -m py_compile main.py calendar_app/__init__.py calendar_app/models.py calendar_app/storage.py calendar_app/recurrence.py calendar_app/settings.py calendar_app/notifications.py calendar_app/ui.py calendar_app/utils.py"
+      },
+      "risks": [
+        "tkinter 기본 위젯만으로는 최신 상용 캘린더 앱 수준의 디자인을 구현하기 어렵다.",
+        "반복 일정의 모든 실제 캘린더 표준 규칙을 지원하지 않으므로 고급 반복 요구가 생기면 추가 설계가 필요하다.",
+        "앱 내부 알림은 앱이 실행 중일 때만 동작한다.",
+        "월간 달력 셀에 일정이 매우 많을 경우 표시 공간이 부족할 수 있다.",
+        "다크 테마는 운영체제/플랫폼별 tkinter 렌더링 차이에 따라 일부 위젯 색상이 완전히 일치하지 않을 수 있다.",
+        "사용자 로컬 시간 변경이나 시스템 절전 상태에서는 알림 체크 시점이 달라질 수 있다."
+      ]
+    },
+    "_usage": {
+      "input_tokens": 3280,
+      "output_tokens": 4346,
+      "total_tokens": 7626,
+      "cached_input_tokens": 0
+    }
+  },
+  "created_at": "2026-05-16 19:44:39"
+}

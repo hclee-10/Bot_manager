@@ -1,0 +1,239 @@
+{
+  "type": "phase_result",
+  "phase": "design",
+  "result": {
+    "success": true,
+    "bot": "StructureArchitectBot",
+    "message": "구조 설계 완료",
+    "design": {
+      "target_files": [
+        "main.py"
+      ],
+      "new_files": [],
+      "modify_files": [
+        "main.py"
+      ],
+      "design_notes": [
+        "기존 달력 데스크톱 앱에 일정 검색 기능을 통합한다.",
+        "검색 대상은 일정의 제목(title)과 내용/메모(description, content, memo 등)이다.",
+        "검색은 대소문자를 구분하지 않고 부분 일치 방식으로 동작한다.",
+        "한글 검색이 정상 동작하도록 문자열을 그대로 lower/casefold 처리하여 비교한다.",
+        "검색 결과에는 최소한 제목, 날짜, 시작 시간, 종료 시간, 내용 요약을 표시한다.",
+        "검색 결과를 더블클릭하거나 선택 버튼을 누르면 해당 날짜로 달력을 이동하고 해당 일정을 상세 표시한다.",
+        "기존 일정 생성, 수정, 삭제, 저장, 불러오기 기능이 있다면 데이터 구조를 변경하지 않고 읽기 기반 검색 로직을 추가한다.",
+        "프로젝트 파일이 확인되지 않았으므로 우선 main.py 단일 파일 구조를 기준으로 설계한다. 기존 코드가 여러 파일로 나뉘어 있다면 검색 함수는 일정 데이터 관리 계층에, 검색 UI는 메인 윈도우/캘린더 화면 계층에 배치한다."
+      ],
+      "feature_diagram": {
+        "title": "달력 앱 검색 기능 구성도",
+        "nodes": [
+          {
+            "id": "app",
+            "label": "데스크톱 달력 앱",
+            "type": "root"
+          },
+          {
+            "id": "calendar_view",
+            "label": "달력 화면",
+            "type": "feature"
+          },
+          {
+            "id": "schedule_data",
+            "label": "일정 데이터",
+            "type": "data"
+          },
+          {
+            "id": "search_ui",
+            "label": "검색 입력 UI",
+            "type": "feature"
+          },
+          {
+            "id": "search_engine",
+            "label": "제목/내용 검색 로직",
+            "type": "logic"
+          },
+          {
+            "id": "search_results",
+            "label": "검색 결과 목록",
+            "type": "feature"
+          },
+          {
+            "id": "result_navigation",
+            "label": "결과 선택 시 날짜 이동/상세 표시",
+            "type": "feature"
+          }
+        ],
+        "edges": [
+          {
+            "from": "app",
+            "to": "calendar_view",
+            "label": "포함"
+          },
+          {
+            "from": "app",
+            "to": "schedule_data",
+            "label": "관리"
+          },
+          {
+            "from": "app",
+            "to": "search_ui",
+            "label": "포함"
+          },
+          {
+            "from": "search_ui",
+            "to": "search_engine",
+            "label": "검색어 전달"
+          },
+          {
+            "from": "search_engine",
+            "to": "schedule_data",
+            "label": "일정 조회"
+          },
+          {
+            "from": "search_engine",
+            "to": "search_results",
+            "label": "검색 결과 반환"
+          },
+          {
+            "from": "search_results",
+            "to": "result_navigation",
+            "label": "결과 선택"
+          },
+          {
+            "from": "result_navigation",
+            "to": "calendar_view",
+            "label": "해당 날짜로 이동"
+          }
+        ]
+      },
+      "gui_mockup": {
+        "window_title": "달력 앱 - 일정 검색",
+        "layout": [
+          {
+            "area": "상단",
+            "widgets": [
+              "이전 달 버튼",
+              "현재 연월 표시",
+              "다음 달 버튼",
+              "검색어 입력창",
+              "검색 버튼",
+              "검색 초기화 버튼"
+            ]
+          },
+          {
+            "area": "중앙",
+            "widgets": [
+              "월간 달력 그리드",
+              "각 날짜 칸의 일정 미리보기",
+              "선택 날짜의 일정 목록"
+            ]
+          },
+          {
+            "area": "오른쪽 또는 하단",
+            "widgets": [
+              "검색 결과 패널",
+              "검색 결과 개수 표시 라벨",
+              "결과 목록 테이블: 날짜, 시간, 제목, 내용 요약",
+              "선택한 결과로 이동 버튼",
+              "결과 없음 안내 메시지"
+            ]
+          },
+          {
+            "area": "하단",
+            "widgets": [
+              "상태 메시지 영역",
+              "검색 안내 문구: 제목과 내용에서 검색합니다"
+            ]
+          }
+        ],
+        "notes": [
+          "검색창은 항상 접근하기 쉬운 상단 영역에 배치한다.",
+          "검색 결과 목록에서 날짜와 시간이 가장 먼저 보이도록 구성한다.",
+          "검색 결과를 더블클릭하면 해당 일정 날짜로 이동하는 UX를 제공한다.",
+          "검색어가 비어 있으면 '검색어를 입력하세요' 메시지를 표시하고 전체 목록을 무분별하게 표시하지 않는다.",
+          "검색 결과가 없으면 '검색 결과가 없습니다'를 표시한다."
+        ]
+      },
+      "class_or_function_plan": [
+        {
+          "file": "main.py",
+          "target": "CalendarApp 또는 기존 메인 앱 클래스",
+          "change": "검색 입력창, 검색 버튼, 검색 결과 목록 UI를 생성하는 메서드를 추가하고 기존 화면 레이아웃에 배치한다."
+        },
+        {
+          "file": "main.py",
+          "target": "create_widgets 또는 setup_ui",
+          "change": "상단 또는 우측 패널에 검색 영역을 추가한다. 검색어 Entry, 검색 Button, 초기화 Button, 결과 Treeview/Listbox를 연결한다."
+        },
+        {
+          "file": "main.py",
+          "target": "search_events(query)",
+          "change": "일정 목록/저장 데이터를 순회하며 제목과 내용에 query가 포함되는 일정을 찾아 결과 리스트로 반환한다. 비교는 casefold 기반으로 처리한다."
+        },
+        {
+          "file": "main.py",
+          "target": "on_search 또는 handle_search",
+          "change": "검색 버튼 클릭 또는 Enter 입력 시 검색어를 검증하고 search_events를 호출한 뒤 결과 목록 UI를 갱신한다."
+        },
+        {
+          "file": "main.py",
+          "target": "render_search_results(results)",
+          "change": "검색 결과 테이블/Listbox를 비우고 날짜, 시간, 제목, 내용 요약을 표시한다. 결과 수 라벨과 결과 없음 메시지를 함께 갱신한다."
+        },
+        {
+          "file": "main.py",
+          "target": "clear_search",
+          "change": "검색어 입력값과 검색 결과 목록, 상태 메시지를 초기화한다."
+        },
+        {
+          "file": "main.py",
+          "target": "go_to_search_result 또는 on_result_selected",
+          "change": "검색 결과 선택 시 해당 일정의 날짜로 달력을 이동하고, 가능하면 기존 일정 상세 보기/수정 창을 연다."
+        },
+        {
+          "file": "main.py",
+          "target": "format_event_time",
+          "change": "일정의 시작 시간과 종료 시간을 안전하게 표시한다. 종일 일정이나 시간이 없는 일정은 '시간 없음' 또는 '종일'로 표시한다."
+        },
+        {
+          "file": "main.py",
+          "target": "make_content_preview",
+          "change": "긴 일정 내용을 검색 결과에 짧게 표시하기 위해 40~80자 정도로 요약하고 줄바꿈을 공백으로 치환한다."
+        },
+        {
+          "file": "main.py",
+          "target": "기존 일정 데이터 구조 접근부",
+          "change": "일정 데이터가 dict/list/json 등 어떤 구조이든 제목, 내용, 날짜, 시작 시간, 종료 시간을 안전하게 꺼내는 헬퍼를 추가한다."
+        }
+      ],
+      "implementation_boundary": [
+        "이번 구현 범위는 일정 검색 UI와 검색 로직 추가로 제한한다.",
+        "자동화 테스트 작성은 제외한다.",
+        "기존 일정 저장 포맷은 가능한 한 변경하지 않는다.",
+        "기존 일정 생성/수정/삭제 기능의 동작 방식은 변경하지 않는다.",
+        "검색 인덱스, 고급 필터, 태그 검색, 정규식 검색은 이번 범위에서 제외한다.",
+        "반복 일정이 이미 구현되어 있다면 저장된 개별 일정 기준으로 검색하되, 반복 규칙을 새로 확장하지 않는다.",
+        "검색 결과 선택 시 상세 창 열기가 기존 구조상 어렵다면 최소한 해당 날짜로 이동하고 선택 날짜 일정 목록을 갱신한다."
+      ],
+      "run_check": {
+        "command": "python main.py",
+        "safe_check": "python -m py_compile main.py"
+      },
+      "risks": [
+        "현재 실제 프로젝트 파일이 제공되지 않아 기존 클래스명, 함수명, 일정 데이터 구조를 확인할 수 없다.",
+        "일정 데이터가 파일 저장 전 메모리에만 존재하는 구조라면 검색 시 최신 상태 동기화가 필요할 수 있다.",
+        "일정 내용 필드명이 description, content, memo 등으로 다를 수 있어 안전한 필드 접근 처리가 필요하다.",
+        "Tkinter Treeview 사용 시 선택한 검색 결과와 원본 일정 객체를 매핑하기 위한 result_id 관리가 필요하다.",
+        "날짜 형식이 문자열, datetime.date, datetime.datetime 중 무엇인지에 따라 날짜 이동 로직을 다르게 처리해야 한다.",
+        "기존 앱이 tkinter가 아닌 PyQt/PySide 등 다른 GUI 프레임워크라면 UI 구현 위치와 위젯명이 달라질 수 있다.",
+        "반복 일정이나 다일 일정이 있는 경우 검색 결과에 표시할 날짜가 사용자 기대와 다를 수 있다."
+      ]
+    },
+    "_usage": {
+      "input_tokens": 3302,
+      "output_tokens": 2364,
+      "total_tokens": 5666,
+      "cached_input_tokens": 0
+    }
+  },
+  "created_at": "2026-05-16 19:50:41"
+}

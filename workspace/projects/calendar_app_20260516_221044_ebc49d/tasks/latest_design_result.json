@@ -1,0 +1,223 @@
+{
+  "type": "phase_result",
+  "phase": "design",
+  "result": {
+    "success": true,
+    "bot": "StructureArchitectBot",
+    "message": "구조 설계 완료",
+    "design": {
+      "target_files": [
+        "main.py"
+      ],
+      "new_files": [
+        "main.py"
+      ],
+      "modify_files": [],
+      "design_notes": [
+        "신규 프로젝트이므로 단일 실행 파일 main.py로 구성한다.",
+        "외부 패키지 없이 Python 표준 라이브러리 tkinter, calendar, datetime만 사용한다.",
+        "기본 범위는 월간 달력 조회, 이전 달 이동, 다음 달 이동, 오늘로 이동, 오늘 날짜 강조 표시로 제한한다.",
+        "일정 추가/수정/삭제, 알림, 파일 저장, 서버 연동 기능은 이번 구현 범위에서 제외한다.",
+        "Windows 데스크톱 환경에서 바로 실행 가능한 Tkinter GUI 앱으로 구현한다.",
+        "달력 주 시작 요일은 한국에서 흔히 쓰는 일요일 시작으로 설정한다.",
+        "요일 헤더는 일, 월, 화, 수, 목, 금, 토 순서로 표시한다.",
+        "오늘 날짜가 현재 표시 중인 연/월에 포함되면 강조 배경색과 굵은 글꼴로 구분한다.",
+        "현재 달이 아닌 빈 칸은 공백 라벨로 유지하여 7열 그리드 형태가 깨지지 않도록 한다."
+      ],
+      "feature_diagram": {
+        "title": "Tkinter 월간 달력 앱 기능 구성도",
+        "nodes": [
+          {
+            "id": "app",
+            "label": "달력 앱",
+            "type": "root"
+          },
+          {
+            "id": "ui",
+            "label": "Tkinter 메인 UI",
+            "type": "feature"
+          },
+          {
+            "id": "header",
+            "label": "상단 연/월 표시 및 이동 버튼",
+            "type": "feature"
+          },
+          {
+            "id": "calendar_grid",
+            "label": "월간 달력 그리드",
+            "type": "feature"
+          },
+          {
+            "id": "date_logic",
+            "label": "연/월 및 날짜 계산 로직",
+            "type": "logic"
+          },
+          {
+            "id": "today_highlight",
+            "label": "오늘 날짜 강조",
+            "type": "feature"
+          },
+          {
+            "id": "navigation",
+            "label": "이전 달/다음 달/오늘 이동",
+            "type": "feature"
+          }
+        ],
+        "edges": [
+          {
+            "from": "app",
+            "to": "ui",
+            "label": "포함"
+          },
+          {
+            "from": "ui",
+            "to": "header",
+            "label": "구성"
+          },
+          {
+            "from": "ui",
+            "to": "calendar_grid",
+            "label": "구성"
+          },
+          {
+            "from": "calendar_grid",
+            "to": "date_logic",
+            "label": "사용"
+          },
+          {
+            "from": "calendar_grid",
+            "to": "today_highlight",
+            "label": "표시"
+          },
+          {
+            "from": "header",
+            "to": "navigation",
+            "label": "제어"
+          },
+          {
+            "from": "navigation",
+            "to": "date_logic",
+            "label": "연/월 변경"
+          }
+        ]
+      },
+      "gui_mockup": {
+        "window_title": "달력",
+        "layout": [
+          {
+            "area": "상단",
+            "widgets": [
+              "이전 달 버튼: '<'",
+              "연/월 제목 라벨: '2026년 5월'",
+              "다음 달 버튼: '>'",
+              "오늘 버튼: '오늘'"
+            ]
+          },
+          {
+            "area": "중앙",
+            "widgets": [
+              "요일 헤더 7개: 일, 월, 화, 수, 목, 금, 토",
+              "날짜 셀 6행 x 7열",
+              "일요일은 붉은 계열 글자색",
+              "토요일은 푸른 계열 글자색",
+              "평일은 기본 어두운 글자색",
+              "오늘 날짜 셀은 강조 배경색과 굵은 글꼴"
+            ]
+          },
+          {
+            "area": "하단",
+            "widgets": [
+              "간단한 안내 라벨: '이전/다음 버튼으로 월을 이동하세요.'"
+            ]
+          }
+        ],
+        "notes": [
+          "창 크기는 약 520x480으로 시작하고 사용자가 크기 조절 가능하게 둔다.",
+          "날짜 셀은 균등한 너비와 높이를 갖도록 grid weight를 설정한다.",
+          "전체 배경은 밝은 색상, 헤더는 약간 진한 색상으로 구분한다.",
+          "복잡한 테마 프레임워크 없이 기본 tkinter 위젯만 사용한다."
+        ]
+      },
+      "class_or_function_plan": [
+        {
+          "file": "main.py",
+          "target": "class CalendarApp",
+          "change": "Tkinter 루트 창을 생성하고 앱 상태, UI 구성, 이벤트 처리를 총괄하는 메인 클래스를 구현한다."
+        },
+        {
+          "file": "main.py",
+          "target": "CalendarApp.__init__(self, root)",
+          "change": "현재 날짜 기준으로 표시할 연도와 월을 초기화하고, 창 제목/크기 설정 후 UI 생성 및 달력 렌더링을 호출한다."
+        },
+        {
+          "file": "main.py",
+          "target": "CalendarApp.build_ui(self)",
+          "change": "상단 헤더 영역, 달력 그리드 영역, 하단 안내 영역을 생성한다. 이전/다음/오늘 버튼과 연월 라벨, 요일 라벨, 날짜 셀 컨테이너를 배치한다."
+        },
+        {
+          "file": "main.py",
+          "target": "CalendarApp.render_calendar(self)",
+          "change": "현재 표시 중인 연도/월에 맞춰 제목 라벨을 갱신하고, calendar.monthcalendar 결과를 기준으로 날짜 셀을 다시 그린다. 오늘 날짜와 주말 색상을 반영한다."
+        },
+        {
+          "file": "main.py",
+          "target": "CalendarApp.go_prev_month(self)",
+          "change": "현재 월에서 한 달 이전으로 이동한다. 1월에서 이전으로 갈 경우 전년도 12월로 변경한 뒤 달력을 다시 렌더링한다."
+        },
+        {
+          "file": "main.py",
+          "target": "CalendarApp.go_next_month(self)",
+          "change": "현재 월에서 한 달 다음으로 이동한다. 12월에서 다음으로 갈 경우 다음년도 1월로 변경한 뒤 달력을 다시 렌더링한다."
+        },
+        {
+          "file": "main.py",
+          "target": "CalendarApp.go_today(self)",
+          "change": "표시 연/월을 오늘 날짜의 연/월로 되돌리고 달력을 다시 렌더링한다."
+        },
+        {
+          "file": "main.py",
+          "target": "CalendarApp.get_day_style(self, day, weekday_index)",
+          "change": "날짜와 요일 인덱스를 받아 글자색, 배경색, 폰트 스타일 등 날짜 셀 표시 스타일을 결정한다."
+        },
+        {
+          "file": "main.py",
+          "target": "main()",
+          "change": "Tk 루트 객체를 만들고 CalendarApp을 초기화한 뒤 mainloop를 실행한다."
+        },
+        {
+          "file": "main.py",
+          "target": "if __name__ == '__main__'",
+          "change": "스크립트 직접 실행 시 main()을 호출한다."
+        }
+      ],
+      "implementation_boundary": [
+        "구현은 main.py 단일 파일로 제한한다.",
+        "외부 라이브러리 설치가 필요한 기능은 추가하지 않는다.",
+        "일정 저장, 메모 입력, 반복 일정, 알림, 검색 기능은 구현하지 않는다.",
+        "데이터베이스나 JSON 파일 저장 구조는 만들지 않는다.",
+        "웹 서버, API, 모바일 대응은 구현 범위에서 제외한다.",
+        "테스트 코드는 이번 단계에서 작성하지 않는다.",
+        "실행 확인은 python main.py와 py_compile 수준으로 가능해야 한다."
+      ],
+      "run_check": {
+        "command": "python main.py",
+        "safe_check": "python -m py_compile main.py"
+      },
+      "risks": [
+        "사용자가 실제로 일정 관리 기능이 포함된 캘린더를 기대했을 수 있으나 현재 목표는 기본 월간 달력으로 제한되어 있다.",
+        "Tkinter GUI는 실행 환경에 디스플레이가 없으면 실행 확인이 어려울 수 있다.",
+        "Windows 외 환경에서도 동작 가능하지만, 폰트 렌더링과 창 크기 느낌은 OS별로 조금 다를 수 있다.",
+        "한국어 폰트 표시가 시스템 기본 폰트 설정에 따라 다르게 보일 수 있다."
+      ]
+    },
+    "_usage": {
+      "input_tokens": 2809,
+      "output_tokens": 2093,
+      "total_tokens": 4902,
+      "cached_input_tokens": 0
+    },
+    "_provider": "openai",
+    "_model": "gpt-5.5"
+  },
+  "created_at": "2026-05-16 22:14:58"
+}

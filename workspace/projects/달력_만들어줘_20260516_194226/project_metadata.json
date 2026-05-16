@@ -1,0 +1,15 @@
+{
+  "project_slug": "달력_만들어줘_20260516_194226",
+  "title": "달력 만들어줘",
+  "user_message": "달력 만들어줘",
+  "created_at": "2026-05-16 19:42:26",
+  "paths": {
+    "project_dir": "workspace\\projects\\달력_만들어줘_20260516_194226",
+    "tasks_dir": "workspace\\projects\\달력_만들어줘_20260516_194226\\tasks",
+    "logs_dir": "workspace\\projects\\달력_만들어줘_20260516_194226\\logs",
+    "generated_dir": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated",
+    "candidate_dir": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate",
+    "snapshot_dir": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot",
+    "outputs_dir": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\outputs"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "type": "phase_result",
+  "phase": "review",
+  "result": {
+    "success": true,
+    "bot": "ReviewBot",
+    "message": "리뷰 완료",
+    "review": {
+      "failure_found": true,
+      "failure_points": [
+        {
+          "phase": "Code Phase",
+          "target": "candidate file handling",
+          "reason": "후보 파일과 실제 파일이 분리되지 않은 것으로 보인다. CodeBot 보고서에서 source_file, snapshot_file, candidate_file이 모두 기존 프로젝트의 동일한 main.py 경로로 기록되어 있어, 적용 전 후보 검증 흐름이 명확히 보장되지 않는다.",
+          "evidence": "candidate_reports[0]의 source_file, snapshot_file, candidate_file이 모두 C:\\Users\\uta24\\Desktop\\Bot_Manager\\workspace\\projects\\달력_만들어줘_20260516_194226\\main.py 로 동일함"
+        },
+        {
+          "phase": "Run Phase",
+          "target": "candidate py_compile check",
+          "reason": "RunBot 결과에는 actual 그룹의 py_compile 결과만 있고 candidate 그룹의 별도 py_compile 결과가 없다. candidate 파일의 py_compile 실패는 실제 적용 전 차단해야 하는 중요한 문제이므로, 후보 파일이 존재한다면 실제 파일과 구분하여 검증되어야 한다.",
+          "evidence": "run.checks의 모든 항목 group이 actual이며 candidate 그룹 항목이 없음"
+        },
+        {
+          "phase": "Run Phase",
+          "target": "run target scope",
+          "reason": "검색 기능이 추가된 달력 앱의 실제 동작 확인은 수행되지 않았고 문법 검사만 수행되었다. 또한 gui, orchestrator, shared 등 달력 앱과 직접 관련이 불명확한 파일들이 actual 그룹으로 함께 검사되어 실행 검증 범위가 혼재되어 보인다.",
+          "evidence": "run.message는 '실제 파일/후보 파일 문법 확인 성공'이며 checks는 py_compile 명령만 포함. 검사 대상에 gui\\main_window.py, orchestrator\\orchestrator_bot.py, shared\\*.py 등이 포함됨"
+        }
+      ],
+      "candidate_file_notes": [
+        "후보 파일 py_compile 실패는 발견되지 않았지만, 별도 candidate 그룹 검증 결과가 제공되지 않아 후보 파일 검증이 수행되었는지 확인할 수 없다.",
+        "CodeBot 보고서상 candidate_file이 실제 기존 프로젝트 main.py와 동일 경로로 표시되어 실제 파일 실패와 후보 파일 실패를 구분하기 어렵다.",
+        "현재 확인 가능한 실제 파일 main.py의 py_compile은 성공했다."
+      ],
+      "repair_direction": [
+        "CodeBot은 기존 프로젝트 파일을 직접 덮어쓰기 전에 generated/candidate 또는 명확한 후보 경로에 수정본을 생성하도록 수정한다.",
+        "snapshot_file은 원본 백업 경로, candidate_file은 후보 수정본 경로, source_file은 실제 원본 경로로 서로 구분되게 기록한다.",
+        "RunBot은 actual과 candidate를 별도 그룹으로 나누어 py_compile을 수행하고 결과를 분리해서 보고한다.",
+        "후보 파일의 py_compile이 실패하면 실제 파일에 적용하지 않도록 차단한다.",
+        "문법 확인 이후 가능하면 앱 실행 또는 최소한 검색 UI/검색 함수 존재 여부에 대한 정적 확인을 추가한다.",
+        "검사 대상은 loaded_project_path의 달력 앱 파일을 우선으로 제한하고, Bot_Manager 내부 gui/orchestrator/shared 파일과 혼동되지 않도록 작업 디렉터리를 명확히 설정한다."
+      ],
+      "scope": "design_to_run"
+    },
+    "_usage": {
+      "input_tokens": 6944,
+      "output_tokens": 1291,
+      "total_tokens": 8235,
+      "cached_input_tokens": 0
+    }
+  },
+  "created_at": "2026-05-16 19:59:01"
+}

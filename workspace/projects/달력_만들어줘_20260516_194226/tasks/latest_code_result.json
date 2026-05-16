@@ -1,0 +1,100 @@
+{
+  "type": "phase_result",
+  "phase": "code",
+  "result": {
+    "success": true,
+    "bot": "CodeBot",
+    "message": "후보 코드 파일 생성 완료: 10개 / AI 호출 0회",
+    "cost_policy": {
+      "code_bot_ai_enabled": false,
+      "max_ai_files": 1,
+      "max_source_chars": 12000
+    },
+    "candidate_reports": [
+      {
+        "source_file": "generated\\candidate\\main.py",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\main.py",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\main.py",
+        "changed": true,
+        "ai_used": false
+      },
+      {
+        "source_file": "generated\\candidate\\calendar_app\\__init__.py",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\calendar_app\\__init__.py",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\__init__.py",
+        "changed": true,
+        "ai_used": false
+      },
+      {
+        "source_file": "generated\\candidate\\calendar_app\\models.py",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\calendar_app\\models.py",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\models.py",
+        "changed": true,
+        "ai_used": false
+      },
+      {
+        "source_file": "generated\\candidate\\calendar_app\\storage.py",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\calendar_app\\storage.py",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\storage.py",
+        "changed": true,
+        "ai_used": false
+      },
+      {
+        "source_file": "generated\\candidate\\calendar_app\\recurrence.py",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\calendar_app\\recurrence.py",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\recurrence.py",
+        "changed": true,
+        "ai_used": false
+      },
+      {
+        "source_file": "generated\\candidate\\calendar_app\\settings.py",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\calendar_app\\settings.py",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\settings.py",
+        "changed": true,
+        "ai_used": false
+      },
+      {
+        "source_file": "generated\\candidate\\calendar_app\\notifications.py",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\calendar_app\\notifications.py",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\notifications.py",
+        "changed": true,
+        "ai_used": false
+      },
+      {
+        "source_file": "generated\\candidate\\calendar_app\\ui.py",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\calendar_app\\ui.py",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\ui.py",
+        "changed": true,
+        "ai_used": false
+      },
+      {
+        "source_file": "generated\\candidate\\calendar_app\\utils.py",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\calendar_app\\utils.py",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\utils.py",
+        "changed": true,
+        "ai_used": false
+      },
+      {
+        "source_file": "generated\\candidate\\README.md",
+        "snapshot_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\original_snapshot\\generated\\candidate\\README.md",
+        "candidate_file": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\README.md",
+        "changed": true,
+        "ai_used": false
+      }
+    ],
+    "generated_files": [
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\main.py",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\__init__.py",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\models.py",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\storage.py",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\recurrence.py",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\settings.py",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\notifications.py",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\ui.py",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\utils.py",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\README.md",
+      "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\code_bot_patch_notes.md"
+    ]
+  },
+  "created_at": "2026-05-16 19:45:08"
+}

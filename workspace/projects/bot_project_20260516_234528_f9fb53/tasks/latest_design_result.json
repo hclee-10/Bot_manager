@@ -1,0 +1,143 @@
+{
+  "type": "phase_result",
+  "phase": "design",
+  "result": {
+    "success": true,
+    "bot": "StructureArchitectBot",
+    "message": "규칙 기반 구조 설계 초안 생성 완료",
+    "design": {
+      "target_files": [
+        "main.py"
+      ],
+      "new_files": [
+        "main.py"
+      ],
+      "modify_files": [],
+      "design_notes": [
+        "AI 설계 JSON 파싱 실패 또는 비활성화 시에도 feature_contract를 기준으로 구현한다.",
+        "Code Bot은 feature_contract.required_features를 구현해야 한다.",
+        "Run Bot은 feature_contract를 검증해야 한다."
+      ],
+      "feature_contract": {
+        "contract_version": "1.0",
+        "created_at": "2026-05-16 23:45:28",
+        "source_message": "바탕화면 정리 프로그램을 만들어보자",
+        "required_features": {
+          "calendar": {
+            "required": true,
+            "description": "월간 달력 화면, 이전/다음 달 이동, 오늘 날짜 표시",
+            "evidence_tokens": [
+              "CalendarApp",
+              "render_calendar",
+              "prev_month",
+              "next_month"
+            ]
+          },
+          "event_crud": {
+            "required": true,
+            "description": "일정 추가/수정/삭제 및 저장",
+            "evidence_tokens": [
+              "add_event",
+              "delete_event",
+              "save_events",
+              "Event"
+            ]
+          },
+          "storage": {
+            "required": true,
+            "description": "앱 종료 후 다시 실행해도 일정 데이터 유지",
+            "evidence_tokens": [
+              "load_events",
+              "save_events",
+              "json",
+              "events.json"
+            ]
+          },
+          "basic_app": {
+            "required": true,
+            "description": "실행 가능한 기본 앱",
+            "evidence_tokens": [
+              "main",
+              "Tk"
+            ]
+          }
+        },
+        "required_files": [
+          "main.py",
+          "calendar_app/__init__.py",
+          "calendar_app/models.py",
+          "calendar_app/storage.py",
+          "calendar_app/ui.py"
+        ],
+        "verification_policy": {
+          "fail_run_if_required_feature_missing": true,
+          "verify_candidate_files": true,
+          "verify_runtime_launch": true
+        },
+        "notes": [
+          "이 계약은 Design, Code, Run, Review가 공유하는 기준이다.",
+          "Code Bot은 required_features를 구현해야 하고 Run Bot은 이를 검증해야 한다."
+        ]
+      },
+      "feature_diagram": {
+        "title": "Feature Contract 기반 기능 구성도",
+        "nodes": [
+          {
+            "id": "app",
+            "label": "앱",
+            "type": "root"
+          },
+          {
+            "id": "basic_app",
+            "label": "실행 가능한 기본 앱",
+            "type": "feature"
+          }
+        ],
+        "edges": [
+          {
+            "from": "app",
+            "to": "basic_app",
+            "label": "포함"
+          }
+        ]
+      },
+      "gui_mockup": {
+        "window_title": "Feature Contract 기반 GUI 목업",
+        "layout": [
+          {
+            "area": "상단",
+            "widgets": [
+              "이전 달",
+              "현재 월",
+              "다음 달",
+              "오늘"
+            ]
+          },
+          {
+            "area": "중앙",
+            "widgets": [
+              "월간 달력 그리드"
+            ]
+          },
+          {
+            "area": "보조",
+            "widgets": [
+              "선택 날짜 일정 목록"
+            ]
+          }
+        ],
+        "notes": [
+          "목업은 feature_contract의 필수 기능을 기준으로 생성된다."
+        ]
+      },
+      "class_or_function_plan": [
+        {
+          "file": "main.py",
+          "target": "module",
+          "change": "feature_contract를 만족하는 후보 코드를 생성한다."
+        }
+      ]
+    }
+  },
+  "created_at": "2026-05-16 23:45:59"
+}

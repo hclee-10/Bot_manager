@@ -1,0 +1,157 @@
+{
+  "type": "phase_result",
+  "phase": "run",
+  "result": {
+    "success": true,
+    "bot": "RunBot",
+    "message": "실제 파일/후보 파일 문법 확인 성공",
+    "checks": [
+      {
+        "group": "actual",
+        "target": "main.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile main.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "gui\\main_window.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile gui\\main_window.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "orchestrator\\orchestrator_bot.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile orchestrator\\orchestrator_bot.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "shared\\ai_client.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile shared\\ai_client.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "shared\\config.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile shared\\config.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "shared\\workspace_manager.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile shared\\workspace_manager.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "shared\\file_utils.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile shared\\file_utils.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\main.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\main.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\models.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\models.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\notifications.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\notifications.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\recurrence.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\recurrence.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\settings.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\settings.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\storage.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\storage.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\ui.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\ui.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\utils.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\utils.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\__init__.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\달력_만들어줘_20260516_194226\\generated\\candidate\\generated\\candidate\\calendar_app\\__init__.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "failed_checks": []
+  },
+  "created_at": "2026-05-16 19:45:21"
+}

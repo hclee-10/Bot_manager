@@ -1,0 +1,15 @@
+{
+  "project_slug": "bot_project_20260516_233543_51c9d1",
+  "title": "윈도우에서 실행되는 할 일 관리 앱을 만들어줘.\n할 일 추가, 완료 체크, 삭제, 저장 기능이 있었으면 좋겠어.",
+  "user_message": "윈도우에서 실행되는 할 일 관리 앱을 만들어줘.\n할 일 추가, 완료 체크, 삭제, 저장 기능이 있었으면 좋겠어.",
+  "created_at": "2026-05-16 23:35:43",
+  "paths": {
+    "project_dir": "workspace\\projects\\bot_project_20260516_233543_51c9d1",
+    "tasks_dir": "workspace\\projects\\bot_project_20260516_233543_51c9d1\\tasks",
+    "logs_dir": "workspace\\projects\\bot_project_20260516_233543_51c9d1\\logs",
+    "generated_dir": "workspace\\projects\\bot_project_20260516_233543_51c9d1\\generated",
+    "candidate_dir": "workspace\\projects\\bot_project_20260516_233543_51c9d1\\generated\\candidate",
+    "snapshot_dir": "workspace\\projects\\bot_project_20260516_233543_51c9d1\\generated\\original_snapshot",
+    "outputs_dir": "workspace\\projects\\bot_project_20260516_233543_51c9d1\\generated\\outputs"
+  }
+}

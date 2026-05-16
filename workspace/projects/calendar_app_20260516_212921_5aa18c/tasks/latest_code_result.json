@@ -1,0 +1,39 @@
+{
+  "type": "phase_result",
+  "phase": "code",
+  "result": {
+    "success": true,
+    "bot": "CodeBot",
+    "message": "후보 코드 파일 생성 완료: 2개 / mode=auto / ai_enabled=False",
+    "candidate_reports": [
+      {
+        "source_file": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\app\\main.py",
+        "relative_file": "app\\main.py",
+        "snapshot_file": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\original_snapshot\\app\\main.py",
+        "candidate_file": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\candidate\\app\\main.py",
+        "changed": true,
+        "generation_mode": "template"
+      },
+      {
+        "source_file": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\app\\ui.py",
+        "relative_file": "app\\ui.py",
+        "snapshot_file": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\original_snapshot\\app\\ui.py",
+        "candidate_file": "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\candidate\\app\\ui.py",
+        "changed": true,
+        "generation_mode": "template"
+      }
+    ],
+    "generated_files": [
+      "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\candidate\\app\\main.py",
+      "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\candidate\\app\\ui.py",
+      "workspace\\projects\\calendar_app_20260516_212921_5aa18c\\generated\\code_bot_patch_notes.md"
+    ],
+    "code_policy": {
+      "mode": "auto",
+      "ai_enabled": false,
+      "max_ai_files": 1,
+      "automation_ready": true
+    }
+  },
+  "created_at": "2026-05-16 21:33:28"
+}

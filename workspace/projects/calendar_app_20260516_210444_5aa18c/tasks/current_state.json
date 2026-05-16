@@ -1,0 +1,80 @@
+{
+  "type": "current_state",
+  "state": {
+    "current_phase": "run",
+    "current_phase_label": "Run Phase",
+    "user_message": "다시 런 봇을 돌려줘",
+    "context": {
+      "uploaded_files": [],
+      "loaded_project_path": null,
+      "active_project_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c",
+      "conversation_history": [
+        {
+          "speaker": "user",
+          "message": "달력 만들어줘",
+          "uploaded_files": [],
+          "loaded_project_path": null,
+          "active_project_dir": null,
+          "conversation_history": [],
+          "reuse_current_project": false
+        }
+      ],
+      "reuse_current_project": false,
+      "project_metadata": {
+        "project_slug": "calendar_app_20260516_210444_5aa18c",
+        "title": "달력 만들어줘",
+        "user_message": "달력 만들어줘",
+        "created_at": "2026-05-16 21:04:44",
+        "paths": {
+          "project_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c",
+          "tasks_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\tasks",
+          "logs_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\logs",
+          "generated_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated",
+          "candidate_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\candidate",
+          "snapshot_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\original_snapshot",
+          "outputs_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\outputs"
+        }
+      },
+      "workspace_paths": {
+        "project_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c",
+        "tasks_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\tasks",
+        "logs_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\logs",
+        "generated_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated",
+        "candidate_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\candidate",
+        "snapshot_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\original_snapshot",
+        "outputs_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\outputs"
+      },
+      "route": {
+        "start_phase": "run",
+        "reason": "실행 요청으로 판단",
+        "project_mode": "existing"
+      }
+    },
+    "project_metadata": {
+      "project_slug": "calendar_app_20260516_210444_5aa18c",
+      "title": "달력 만들어줘",
+      "user_message": "달력 만들어줘",
+      "created_at": "2026-05-16 21:04:44",
+      "paths": {
+        "project_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c",
+        "tasks_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\tasks",
+        "logs_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\logs",
+        "generated_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated",
+        "candidate_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\candidate",
+        "snapshot_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\original_snapshot",
+        "outputs_dir": "workspace\\projects\\calendar_app_20260516_210444_5aa18c\\generated\\outputs"
+      }
+    },
+    "phase_results_keys": [
+      "goal",
+      "design",
+      "code",
+      "run",
+      "review",
+      "repair"
+    ],
+    "phase_success": false,
+    "hold_phase": "run"
+  },
+  "updated_at": "2026-05-16 21:07:10"
+}

@@ -1,0 +1,138 @@
+{
+  "type": "phase_result",
+  "phase": "run",
+  "result": {
+    "success": true,
+    "bot": "RunBot",
+    "message": "문법/기능 확인 성공 / 앱 실행창이 열려 있습니다",
+    "checks": [
+      {
+        "group": "actual",
+        "target": "main.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile main.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "gui\\main_window.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile gui\\main_window.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "orchestrator\\orchestrator_bot.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile orchestrator\\orchestrator_bot.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "shared\\ai_client.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile shared\\ai_client.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "shared\\config.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile shared\\config.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "shared\\workspace_manager.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile shared\\workspace_manager.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "actual",
+        "target": "shared\\file_utils.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile shared\\file_utils.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\main.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\main.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\models.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\models.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\storage.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\storage.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\ui.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\ui.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "group": "candidate",
+        "target": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\__init__.py",
+        "success": true,
+        "command": "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m py_compile workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\calendar_app\\__init__.py",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "failed_checks": [],
+    "feature_checks": [],
+    "launch_result": {
+      "success": true,
+      "process_running": true,
+      "pid": 45972,
+      "message": "앱이 정상적으로 실행되어 창이 열린 상태입니다.",
+      "entry": "C:\\Users\\uta24\\Desktop\\Bot_Manager\\workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\main.py",
+      "command": [
+        "C:\\Users\\uta24\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "C:\\Users\\uta24\\Desktop\\Bot_Manager\\workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate\\main.py"
+      ],
+      "cwd": "C:\\Users\\uta24\\Desktop\\Bot_Manager\\workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate",
+      "stdout_log": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\run_logs\\app_stdout.log",
+      "stderr_log": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\run_logs\\app_stderr.log"
+    },
+    "run_logs_dir": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\run_logs",
+    "candidate_root": "workspace\\projects\\calendar_app_20260516_221044_ebc49d\\generated\\candidate"
+  },
+  "created_at": "2026-05-16 22:15:21"
+}
